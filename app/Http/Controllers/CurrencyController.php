@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Currency;
 
 class CurrencyController extends Controller
 {
@@ -11,75 +12,207 @@ class CurrencyController extends Controller
      */
     public function index()
     {
-        // Mock data for major currencies against IDR
-        $currencies = [
-            [
-                'code' => 'USD',
-                'name' => 'US Dollar',
-                'rate' => 16350,
-                'change' => 0.25,
-                'symbol' => '$',
-                'volatility_buffer' => 1.5, // low volatility
-                'history' => [
-                    16210, 16225, 16200, 16215, 16240, 16230, 16255, 16245, 16260, 16250,
-                    16280, 16275, 16270, 16290, 16310, 16300, 16325, 16315, 16330, 16320,
-                    16340, 16335, 16350, 16345, 16360, 16350, 16355, 16340, 16365, 16350
-                ]
-            ],
-            [
-                'code' => 'EUR',
-                'name' => 'Euro',
-                'rate' => 17720,
-                'change' => -0.12,
-                'symbol' => '€',
-                'volatility_buffer' => 2.0, // medium-low volatility
-                'history' => [
-                    17840, 17825, 17850, 17835, 17810, 17820, 17795, 17805, 17790, 17800,
-                    17770, 17775, 17780, 17760, 17740, 17750, 17725, 17735, 17720, 17730,
-                    17710, 17715, 17700, 17705, 17690, 17700, 17715, 17730, 17710, 17720
-                ]
-            ],
-            [
-                'code' => 'CNY',
-                'name' => 'Chinese Yuan',
-                'rate' => 2250,
-                'change' => 0.40,
-                'symbol' => '¥',
-                'volatility_buffer' => 2.5, // medium volatility
-                'history' => [
-                    2210, 2212, 2208, 2215, 2218, 2216, 2222, 2220, 2225, 2223,
-                    2228, 2226, 2224, 2230, 2235, 2232, 2238, 2236, 2240, 2238,
-                    2244, 2242, 2245, 2243, 2248, 2245, 2247, 2244, 2252, 2250
-                ]
-            ],
-            [
-                'code' => 'SGD',
-                'name' => 'Singapore Dollar',
-                'rate' => 12080,
-                'change' => 0.05,
-                'symbol' => 'S$',
-                'volatility_buffer' => 1.0, // very stable
-                'history' => [
-                    12010, 12015, 12005, 12020, 12030, 12025, 12035, 12030, 12040, 12035,
-                    12045, 12040, 12038, 12050, 12055, 12050, 12062, 12058, 12065, 12060,
-                    12070, 12065, 12072, 12068, 12075, 12070, 12078, 12072, 12085, 12080
-                ]
-            ],
-            [
-                'code' => 'EGP',
-                'name' => 'Egyptian Pound',
-                'rate' => 340,
-                'change' => -1.50,
-                'symbol' => 'E£',
-                'volatility_buffer' => 5.0, // high volatility / warning
-                'history' => [
-                    365, 363, 360, 362, 358, 355, 357, 354, 352, 353,
-                    350, 348, 349, 345, 342, 344, 341, 339, 340, 338,
-                    335, 336, 333, 335, 332, 330, 332, 335, 338, 340
-                ]
-            ]
-        ];
+        // Query currencies and map to include histories
+        $currenciesData = Currency::with(['history' => function($query) {
+            $query->orderBy('recorded_date', 'asc');
+        }])->get();
+
+        $currencies = $currenciesData->map(function($c) {
+            return [
+                'id' => $c->id,
+                'code' => $c->code,
+                'name' => $c->name,
+                'rate' => $c->rate,
+                'change' => $c->change,
+                'symbol' => $c->symbol,
+                'volatility_buffer' => $c->volatility_buffer,
+                'history' => $c->history->pluck('rate')->toArray()
+            ];
+        })->toArray();
 
         return view('currency', compact('currencies'));
+    }
+
+    /**
+     * API: Get all major currencies.
+     */
+    public function apiIndex()
+    {
+        $currenciesData = Currency::with(['history' => function($query) {
+            $query->orderBy('recorded_date', 'asc');
+        }])->get();
+
+        $currencies = $currenciesData->map(function($c) {
+            return [
+                'id' => $c->id,
+                'code' => $c->code,
+                'name' => $c->name,
+                'rate' => $c->rate,
+                'change' => $c->change,
+                'symbol' => $c->symbol,
+                'volatility_buffer' => $c->volatility_buffer,
+                'history' => $c->history->pluck('rate')->toArray()
+            ];
+        });
+
+        return response()->json($currencies);
+    }
+
+    /**
+     * API: Get current and historical details for a single currency.
+     */
+    public function apiShow(Request $request)
+    {
+        $code = $request->query('code');
+        if (!$code) {
+            return response()->json(['error' => 'Currency code is required'], 400);
+        }
+
+        $currency = Currency::where('code', strtoupper($code))->first();
+        if (!$currency) {
+            return response()->json(['error' => 'Currency not found'], 404);
+        }
+
+        // Get full historical records
+        $history = \App\Models\ExchangeRate::where('currency_code', strtoupper($code))
+            ->orderBy('recorded_date', 'asc')
+            ->get(['rate', 'recorded_date']);
+
+        return response()->json([
+            'currency' => [
+                'code' => $currency->code,
+                'name' => $currency->name,
+                'symbol' => $currency->symbol,
+                'rate' => $currency->rate,
+                'change' => $currency->change,
+                'volatility_buffer' => $currency->volatility_buffer,
+                'updated_at' => $currency->updated_at
+            ],
+            'history' => $history
+        ]);
+    }
+
+    /**
+     * API: Get change and volatility analysis for all currencies or a specific one.
+     */
+    public function apiVolatility(Request $request)
+    {
+        $code = $request->query('code');
+        
+        $query = Currency::with(['history' => function($q) {
+            $q->orderBy('recorded_date', 'asc');
+        }]);
+
+        if ($code) {
+            $currency = $query->where('code', strtoupper($code))->first();
+            if (!$currency) {
+                return response()->json(['error' => 'Currency not found'], 404);
+            }
+            $currencies = collect([$currency]);
+        } else {
+            $currencies = $query->get();
+        }
+
+        $analysis = $currencies->map(function($c) {
+            $rates = $c->history->pluck('rate')->toArray();
+            
+            $max = count($rates) > 0 ? max($rates) : $c->rate;
+            $min = count($rates) > 0 ? min($rates) : $c->rate;
+            $avg = count($rates) > 0 ? array_sum($rates) / count($rates) : $c->rate;
+            
+            $status = 'Stabil';
+            if ($c->volatility_buffer >= 4.0) {
+                $status = 'Kritis';
+            } elseif ($c->volatility_buffer >= 2.0) {
+                $status = 'Waspada';
+            }
+
+            return [
+                'code' => $c->code,
+                'name' => $c->name,
+                'current_rate' => $c->rate,
+                'change_24h' => $c->change,
+                'volatility_status' => $status,
+                'volatility_buffer' => $c->volatility_buffer,
+                'highest_30d' => $max,
+                'lowest_30d' => $min,
+                'average_30d' => round($avg, 2),
+            ];
+        });
+
+        return response()->json($code ? $analysis->first() : $analysis);
+    }
+
+    /**
+     * API: Get active exchange rate spike alert threshold configuration.
+     */
+    public function getThreshold()
+    {
+        $threshold = \App\Models\RateThreshold::first() ?? \App\Models\RateThreshold::create([
+            'threshold' => 1.0,
+            'email_alerts' => true,
+            'telegram_alerts' => true
+        ]);
+        return response()->json($threshold);
+    }
+
+    /**
+     * API: Update exchange rate spike alert threshold configuration.
+     */
+    public function updateThreshold(Request $request)
+    {
+        $validated = $request->validate([
+            'threshold' => 'required|numeric|min:0.1|max:10.0',
+            'email_alerts' => 'sometimes|boolean',
+            'telegram_alerts' => 'sometimes|boolean',
+        ]);
+
+        $threshold = \App\Models\RateThreshold::first() ?? new \App\Models\RateThreshold();
+        $threshold->threshold = $validated['threshold'];
+        if (isset($validated['email_alerts'])) {
+            $threshold->email_alerts = $validated['email_alerts'];
+        }
+        if (isset($validated['telegram_alerts'])) {
+            $threshold->telegram_alerts = $validated['telegram_alerts'];
+        }
+        $threshold->save();
+
+        // Re-evaluate currency rates with the new threshold and create notifications
+        $newThreshold = $validated['threshold'];
+        $currencies = Currency::all();
+        $today = \Carbon\Carbon::now()->format('Y-m-d');
+
+        foreach ($currencies as $c) {
+            if (abs($c->change) >= $newThreshold) {
+                // Check if a notification was already triggered today for this currency
+                $exists = \App\Models\CurrencyNotification::where('currency_code', $c->code)
+                    ->whereDate('triggered_at', $today)
+                    ->exists();
+
+                if (!$exists) {
+                    $statusText = $c->change < 0 ? 'Depresiasi Tajam' : 'Apresiasi Kuat';
+                    \App\Models\CurrencyNotification::create([
+                        'currency_code' => $c->code,
+                        'change' => $c->change,
+                        'message' => "Mata uang {$c->code} mengalami {$statusText} sebesar " . ($c->change >= 0 ? '+' : '') . round($c->change, 2) . "% melebihi ambang batas {$newThreshold}%.",
+                        'triggered_at' => \Carbon\Carbon::now()
+                    ]);
+                }
+            }
+        }
+
+        return response()->json([
+            'message' => 'Threshold configuration updated successfully',
+            'data' => $threshold
+        ]);
+    }
+
+    /**
+     * API: Get all active currency notifications.
+     */
+    public function apiNotifications()
+    {
+        $notifications = \App\Models\CurrencyNotification::orderBy('triggered_at', 'desc')->get();
+        return response()->json($notifications);
     }
 }

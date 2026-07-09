@@ -9,3 +9,5 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('weather:update')->hourly();
+Schedule::command('country:update')->daily();
+Schedule::command('currency:update')->hourly();

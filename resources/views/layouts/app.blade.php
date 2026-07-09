@@ -92,9 +92,9 @@
                 <span class="ml-auto text-[10px] bg-zinc-800 text-zinc-400 px-1.5 py-0.5 rounded font-mono">Fase 2</span>
             </a>
 
-            <a href="#" onclick="alert('Dashboard Pemantauan Pelabuhan sedang dalam pengembangan (Fase 3).')" 
-               class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-500 hover:bg-zinc-900/30 hover:text-zinc-300 transition-all group">
-                <i data-lucide="anchor" class="w-4 h-4 text-zinc-600"></i>
+            <a href="{{ route('ports.index') }}" 
+               class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group {{ Route::is('ports.index') ? 'bg-zinc-900 text-amber-500 shadow-inner' : 'text-zinc-400 hover:bg-zinc-900/50 hover:text-zinc-100' }}">
+                <i data-lucide="anchor" class="w-4 h-4 transition-transform group-hover:scale-110"></i>
                 <span>Pelabuhan Global</span>
                 <span class="ml-auto text-[10px] bg-zinc-800 text-zinc-400 px-1.5 py-0.5 rounded font-mono">Fase 3</span>
             </a>
