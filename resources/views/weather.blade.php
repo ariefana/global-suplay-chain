@@ -220,6 +220,14 @@
                         <!-- Forecast items rendered dynamically -->
                     </div>
                 </div>
+                
+                <!-- Country Risk Navigation Link -->
+                <div class="mt-4 pt-3 border-t border-zinc-800">
+                    <a href="{{ route('country-risk.index') }}" id="detail-country-risk-link" class="w-full bg-zinc-950 hover:bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white py-2.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="globe-2" class="w-4 h-4 text-amber-500"></i>
+                        <span>Lihat Analisis Risiko Negara</span>
+                    </a>
+                </div>
             </div>
         </div>
 
@@ -583,6 +591,20 @@
             `;
             forecastContainer.appendChild(row);
         });
+
+        // Update country risk link dynamically
+        let countryQuery = '';
+        if (alert.location.includes('Tiongkok')) countryQuery = 'CN';
+        else if (alert.location.includes('Belanda')) countryQuery = 'NL';
+        else if (alert.location.includes('Amerika Serikat')) countryQuery = 'US';
+        else if (alert.location.includes('Mesir')) countryQuery = 'EG';
+        else if (alert.location.includes('Singapura')) countryQuery = 'SG';
+        else if (alert.location.includes('Jerman')) countryQuery = 'DE';
+
+        const countryLink = document.getElementById('detail-country-risk-link');
+        if (countryLink) {
+            countryLink.href = `{{ route('country-risk.index') }}${countryQuery ? '?country=' + countryQuery : ''}`;
+        }
 
         // Initialize icons
         lucide.createIcons();
