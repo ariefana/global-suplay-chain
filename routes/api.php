@@ -10,8 +10,14 @@ Route::get('/weather/detail', [WeatherController::class, 'apiShowByCoordinates']
 use App\Http\Controllers\CountryRiskController;
 
 use App\Http\Controllers\CurrencyController;
+use App\Http\Controllers\PortController;
 
 Route::get('/countries', [CountryRiskController::class, 'apiIndex'])->name('api.countries.index');
+Route::get('/ports', [PortController::class, 'apiIndex'])->name('api.ports.index');
+Route::get('/ports/congestion', [PortController::class, 'apiCongestion'])->name('api.ports.congestion');
+Route::get('/ports/infrastructure', [PortController::class, 'apiInfrastructure'])->name('api.ports.infrastructure');
+Route::get('/ports/routes', [PortController::class, 'apiRoutes'])->name('api.ports.routes');
+Route::get('/ports/stream', [PortController::class, 'apiStream'])->name('api.ports.stream');
 Route::get('/countries/detail', [CountryRiskController::class, 'apiShow'])->name('api.countries.show');
 Route::get('/countries/economic-indicators', [CountryRiskController::class, 'apiEconomicIndicators'])->name('api.countries.indicators');
 

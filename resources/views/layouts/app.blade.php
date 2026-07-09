@@ -50,21 +50,85 @@
             background: #18181b !important;
             border: 1px solid #3f3f46 !important;
         }
+
+        /* Collapsible Sidebar Styles */
+        .sidebar-transition {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Desktop Collapsed State */
+        @media (min-width: 768px) {
+            aside.collapsed {
+                width: 5rem !important; /* w-20 */
+            }
+            aside.collapsed .sidebar-text {
+                display: none;
+            }
+            aside.collapsed .sidebar-logo-info {
+                gap: 0;
+            }
+            aside.collapsed nav p {
+                display: none; /* Hide navigation headers */
+            }
+            aside.collapsed nav a span {
+                display: none; /* Hide link text */
+            }
+            aside.collapsed nav a {
+                justify-content: center;
+                padding-left: 0;
+                padding-right: 0;
+            }
+            aside.collapsed nav a .ml-auto {
+                display: none; /* Hide badges/pulse dots */
+            }
+            aside.collapsed .system-health-text {
+                display: none;
+            }
+            aside.collapsed .system-health-card {
+                align-items: center;
+                justify-content: center;
+                padding: 0.75rem 0;
+            }
+            aside.collapsed #sidebar-toggle-icon {
+                transform: rotate(180deg);
+            }
+        }
+
+        /* Mobile Collapsed State (Off-canvas) */
+        @media (max-width: 767px) {
+            aside {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                height: 100vh;
+                transform: translateX(-100%);
+            }
+            aside.mobile-show {
+                transform: translateX(0);
+            }
+        }
     </style>
 </head>
 <body class="h-full overflow-hidden flex flex-col md:flex-row">
     
     <!-- Sidebar Navigation -->
-    <aside class="w-full md:w-64 bg-zinc-950 border-b md:border-b-0 md:border-r border-zinc-800 flex flex-col shrink-0 z-30">
+    <aside class="w-full md:w-64 bg-zinc-950 border-b md:border-b-0 md:border-r border-zinc-800 flex flex-col shrink-0 z-30 sidebar-transition">
         <!-- Logo Header -->
-        <div class="h-16 px-6 border-b border-zinc-800 flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-rose-600 flex items-center justify-center shadow-lg shadow-rose-950/20">
-                <i data-lucide="shield-alert" class="w-5 h-5 text-white"></i>
+        <div class="h-16 px-6 border-b border-zinc-800 flex items-center justify-between gap-3 shrink-0">
+            <div class="flex items-center gap-3 sidebar-logo-info overflow-hidden">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-rose-600 flex items-center justify-center shadow-lg shadow-rose-950/20 shrink-0">
+                    <i data-lucide="ship" class="w-5 h-5 text-white"></i>
+                </div>
+                <div class="sidebar-text truncate">
+                    <h1 class="text-sm font-bold tracking-tight bg-gradient-to-r from-zinc-100 to-zinc-400 bg-clip-text text-transparent">GLOBAL RISK</h1>
+                    <p class="text-[10px] text-zinc-500 font-medium tracking-widest uppercase">Supply Chain Monitor</p>
+                </div>
             </div>
-            <div>
-                <h1 class="text-sm font-bold tracking-tight bg-gradient-to-r from-zinc-100 to-zinc-400 bg-clip-text text-transparent">GLOBAL RISK</h1>
-                <p class="text-[10px] text-zinc-500 font-medium tracking-widest uppercase">Supply Chain Monitor</p>
-            </div>
+            <!-- Toggle Sidebar Button (Desktop & Mobile) -->
+            <button id="sidebar-toggle-btn" class="text-zinc-400 hover:text-zinc-100 p-1.5 rounded-lg hover:bg-zinc-900 transition">
+                <i id="sidebar-toggle-icon" data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
         </div>
 
         <!-- Navigation Links -->
@@ -82,21 +146,21 @@
                class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group {{ Route::is('country-risk.index') ? 'bg-zinc-900 text-amber-500 shadow-inner' : 'text-zinc-400 hover:bg-zinc-900/50 hover:text-zinc-100' }}">
                 <i data-lucide="globe-2" class="w-4 h-4 transition-transform group-hover:scale-110"></i>
                 <span>Risiko Negara</span>
-                <span class="ml-auto text-[10px] bg-zinc-800 text-zinc-400 px-1.5 py-0.5 rounded font-mono">Fase 2</span>
+                {{-- <span class="ml-auto text-[10px] bg-zinc-800 text-zinc-400 px-1.5 py-0.5 rounded font-mono">Fase 2</span> --}}
             </a>
 
             <a href="{{ route('currency.index') }}" 
                class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group {{ Route::is('currency.index') ? 'bg-zinc-900 text-amber-500 shadow-inner' : 'text-zinc-400 hover:bg-zinc-900/50 hover:text-zinc-100' }}">
                 <i data-lucide="coins" class="w-4 h-4 transition-transform group-hover:scale-110"></i>
                 <span>Dampak Mata Uang</span>
-                <span class="ml-auto text-[10px] bg-zinc-800 text-zinc-400 px-1.5 py-0.5 rounded font-mono">Fase 2</span>
+                {{-- <span class="ml-auto text-[10px] bg-zinc-800 text-zinc-400 px-1.5 py-0.5 rounded font-mono">Fase 2</span> --}}
             </a>
 
             <a href="{{ route('ports.index') }}" 
                class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group {{ Route::is('ports.index') ? 'bg-zinc-900 text-amber-500 shadow-inner' : 'text-zinc-400 hover:bg-zinc-900/50 hover:text-zinc-100' }}">
                 <i data-lucide="anchor" class="w-4 h-4 transition-transform group-hover:scale-110"></i>
                 <span>Pelabuhan Global</span>
-                <span class="ml-auto text-[10px] bg-zinc-800 text-zinc-400 px-1.5 py-0.5 rounded font-mono">Fase 3</span>
+                {{-- <span class="ml-auto text-[10px] bg-zinc-800 text-zinc-400 px-1.5 py-0.5 rounded font-mono">Fase 3</span> --}}
             </a>
 
             <div class="pt-6">
@@ -111,13 +175,13 @@
         </nav>
 
         <!-- System Health Footer -->
-        <div class="p-4 border-t border-zinc-800 bg-zinc-950/80">
-            <div class="bg-zinc-900/80 rounded-xl p-3 border border-zinc-800/80 flex flex-col gap-2">
+        <div class="p-4 border-t border-zinc-800 bg-zinc-950/80 shrink-0">
+            <div class="bg-zinc-900/80 rounded-xl p-3 border border-zinc-800/80 flex flex-col gap-2 system-health-card">
                 <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-lg shadow-emerald-500/50"></span>
-                    <span class="text-[11px] font-semibold text-zinc-300">Sistem Berjalan Normal</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-lg shadow-emerald-500/50 shrink-0"></span>
+                    <span class="text-[11px] font-semibold text-zinc-300 system-health-text">Sistem Berjalan Normal</span>
                 </div>
-                <div class="text-[10px] text-zinc-500">
+                <div class="text-[10px] text-zinc-500 system-health-text">
                     Konektivitas API: 100% aktif<br>
                     Data Terakhir: Dummy Stub Mode
                 </div>
@@ -130,7 +194,7 @@
         <!-- Header -->
         <header class="h-16 border-b border-zinc-800 px-6 flex items-center justify-between shrink-0 bg-zinc-950">
             <div class="flex items-center gap-3">
-                <button class="md:hidden text-zinc-400 hover:text-zinc-100">
+                <button id="mobile-toggle-btn" class="md:hidden text-zinc-400 hover:text-zinc-100">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
                 <h2 class="text-sm font-bold text-zinc-200">@yield('page_title', 'Dashboard')</h2>
@@ -148,10 +212,10 @@
 
                 <!-- User Profile -->
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-xs font-semibold text-zinc-300">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-rose-600 bg-zinc-800 border border-zinc-700 flex items-center justify-center text-xs font-semibold text-white">
                         OP
                     </div>
-                    <span class="hidden sm:inline text-xs font-medium text-zinc-400">Operator Supply Chain</span>
+                    <span class="hidden sm:inline text-xs font-medium text-zinc-400">Operator</span>
                 </div>
             </div>
         </header>
@@ -165,6 +229,49 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
+        // Collapsible Sidebar Navigation Logic
+        const sidebar = document.querySelector('aside');
+        const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+        const mobileToggleBtn = document.getElementById('mobile-toggle-btn');
+
+        // Check local storage for persistent collapsed state
+        if (localStorage.getItem('sidebar-collapsed') === 'true') {
+            sidebar.classList.add('collapsed');
+        }
+
+        sidebarToggleBtn.addEventListener('click', () => {
+            if (window.innerWidth < 768) {
+                // Mobile: hide sidebar
+                sidebar.classList.remove('mobile-show');
+            } else {
+                // Desktop: toggle collapsed state
+                sidebar.classList.toggle('collapsed');
+                localStorage.setItem('sidebar-collapsed', sidebar.classList.contains('collapsed'));
+                // Trigger map resize if Leaflet is initialized on the page
+                if (typeof map !== 'undefined' && map) {
+                    setTimeout(() => {
+                        map.invalidateSize();
+                    }, 300);
+                }
+            }
+        });
+
+        if (mobileToggleBtn) {
+            mobileToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                sidebar.classList.toggle('mobile-show');
+            });
+        }
+
+        // Close mobile sidebar when clicking outside of it
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth < 768 && sidebar.classList.contains('mobile-show')) {
+                if (!sidebar.contains(e.target) && e.target !== mobileToggleBtn && !mobileToggleBtn.contains(e.target)) {
+                    sidebar.classList.remove('mobile-show');
+                }
+            }
+        });
+
         lucide.createIcons();
     </script>
     @yield('scripts')
