@@ -165,11 +165,10 @@
 
             <div class="pt-6">
                 <p class="px-3 text-[10px] font-bold text-zinc-600 uppercase tracking-widest mb-2">Mitigasi</p>
-                <a href="#" onclick="alert('Pusat Keputusan & Peringatan sedang dalam pengembangan (Fase 4).')" 
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-500 hover:bg-zinc-900/30 hover:text-zinc-300 transition-all group">
-                    <i data-lucide="terminal" class="w-4 h-4 text-zinc-600"></i>
+                <a href="{{ route('alerts.index') }}" 
+                   class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group {{ Route::is('alerts.index') ? 'bg-zinc-900 text-amber-500 shadow-inner' : 'text-zinc-400 hover:bg-zinc-900/50 hover:text-zinc-100' }}">
+                    <i data-lucide="terminal" class="w-4 h-4 transition-transform group-hover:scale-110"></i>
                     <span>Pusat Keputusan</span>
-                    <span class="ml-auto text-[10px] bg-zinc-800 text-zinc-400 px-1.5 py-0.5 rounded font-mono">Fase 4</span>
                 </a>
             </div>
         </nav>

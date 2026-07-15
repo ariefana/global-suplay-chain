@@ -27,3 +27,15 @@ Route::get('/currencies/volatility', [CurrencyController::class, 'apiVolatility'
 Route::get('/currencies/threshold', [CurrencyController::class, 'getThreshold'])->name('api.currencies.threshold.get');
 Route::post('/currencies/threshold', [CurrencyController::class, 'updateThreshold'])->name('api.currencies.threshold.update');
 Route::get('/currencies/notifications', [CurrencyController::class, 'apiNotifications'])->name('api.currencies.notifications');
+
+use App\Http\Controllers\AlertCenterController;
+
+Route::get('/alerts', [AlertCenterController::class, 'apiIndex'])->name('api.alerts.index');
+Route::get('/alerts/daily-summary', [AlertCenterController::class, 'apiDailySummary'])->name('api.alerts.daily-summary');
+Route::get('/alerts/{id}/recommendations', [AlertCenterController::class, 'apiRecommendations'])->name('api.alerts.recommendations');
+Route::get('/alerts/settings', [AlertCenterController::class, 'apiGetSettings'])->name('api.alerts.settings.get');
+Route::post('/alerts/settings', [AlertCenterController::class, 'apiSaveSettings'])->name('api.alerts.settings.save');
+Route::get('/alerts/{id}', [AlertCenterController::class, 'apiShow'])->name('api.alerts.show');
+Route::post('/alerts/{id}/mitigate', [AlertCenterController::class, 'apiMitigate'])->name('api.alerts.mitigate');
+Route::post('/recommendations/{id}/apply', [AlertCenterController::class, 'apiApplyRecommendation'])->name('api.recommendations.apply');
+Route::post('/recommendations/{id}/dismiss', [AlertCenterController::class, 'apiDismissRecommendation'])->name('api.recommendations.dismiss');

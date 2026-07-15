@@ -26,5 +26,6 @@ class DatabaseSeeder extends Seeder
         $this->call(CountryRiskSeeder::class);
         $this->call(CurrencySeeder::class);
         $this->call(PortSeeder::class);
+        $this->call(AlertSeeder::class);
     }
 }

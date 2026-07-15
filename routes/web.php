@@ -5,6 +5,7 @@ use App\Http\Controllers\WeatherController;
 use App\Http\Controllers\CountryRiskController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\PortController;
+use App\Http\Controllers\AlertCenterController;
 
 Route::get('/', function () {
     return redirect()->route('weather.index');
@@ -14,3 +15,4 @@ Route::get('/weather', [WeatherController::class, 'index'])->name('weather.index
 Route::get('/country-risk', [CountryRiskController::class, 'index'])->name('country-risk.index');
 Route::get('/currency-impact', [CurrencyController::class, 'index'])->name('currency.index');
 Route::get('/port-monitoring', [PortController::class, 'index'])->name('ports.index');
+Route::get('/alert-center', [AlertCenterController::class, 'index'])->name('alerts.index');
