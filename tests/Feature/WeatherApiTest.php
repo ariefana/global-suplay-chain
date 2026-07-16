@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use Tests\TestCase;
 use App\Models\WeatherAlert;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 
 class WeatherApiTest extends TestCase
 {
@@ -112,6 +113,22 @@ class WeatherApiTest extends TestCase
      */
     public function test_artisan_command_updates_weather_data(): void
     {
+        Http::fake([
+            'api.open-meteo.com/*' => Http::response([
+                'current' => [
+                    'temperature_2m' => 25.5,
+                    'relative_humidity_2m' => 80,
+                    'wind_speed_10m' => 20.0,
+                    'weather_code' => 3
+                ],
+                'daily' => [
+                    'time' => ['2026-07-15', '2026-07-16', '2026-07-17', '2026-07-18'],
+                    'temperature_2m_max' => [26, 27, 28, 29],
+                    'weather_code' => [3, 3, 3, 3]
+                ]
+            ], 200)
+        ]);
+
         $this->seed(\Database\Seeders\WeatherAlertSeeder::class);
 
         $shanghaiAlert = WeatherAlert::where('location', 'like', '%Shanghai%')->first();

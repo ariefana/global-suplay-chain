@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 
 class CurrencyImpactTest extends TestCase
 {
@@ -125,6 +126,35 @@ class CurrencyImpactTest extends TestCase
      */
     public function test_currency_update_command_runs_successfully(): void
     {
+        Http::fake([
+            'https://open.er-api.com/v6/latest/USD*' => Http::response([
+                'result' => 'success',
+                'base_code' => 'USD',
+                'rates' => [
+                    'IDR' => 16400.0,
+                    'EUR' => 0.92,
+                    'CNY' => 7.28,
+                    'SGD' => 1.34,
+                    'EGP' => 48.15
+                ]
+            ], 200),
+            'https://api.frankfurter.app/2026*' => Http::response([
+                'amount' => 1.0,
+                'base' => 'USD',
+                'start_date' => '2026-06-15',
+                'end_date' => '2026-07-15',
+                'rates' => [
+                    '2026-07-15' => [
+                        'IDR' => 16400.0,
+                        'EUR' => 0.92,
+                        'CNY' => 7.28,
+                        'SGD' => 1.34,
+                        'EGP' => 48.15
+                    ]
+                ]
+            ], 200)
+        ]);
+
         // Seed database
         $this->seed(\Database\Seeders\CurrencySeeder::class);
 
