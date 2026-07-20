@@ -98,6 +98,11 @@ class UpdateWeatherData extends Command
             }
         }
 
+        \App\Models\NotificationPreference::updateOrCreate(
+            ['key' => 'last_sync_weather'],
+            ['value' => \Carbon\Carbon::now()->toDateTimeString()]
+        );
+
         $this->info('Weather data updated successfully.');
         return Command::SUCCESS;
     }

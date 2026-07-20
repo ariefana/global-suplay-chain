@@ -171,6 +171,17 @@
                     <span>Pusat Keputusan</span>
                 </a>
             </div>
+
+            @auth
+            <div class="pt-6 border-t border-zinc-900">
+                <p class="px-3 text-[10px] font-bold text-zinc-600 uppercase tracking-widest mb-2">Administrasi</p>
+                <a href="{{ route('admin.dashboard') }}" 
+                   class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group {{ Route::is('admin.dashboard') ? 'bg-zinc-900 text-amber-500 shadow-inner' : 'text-zinc-400 hover:bg-zinc-900/50 hover:text-zinc-100' }}">
+                    <i data-lucide="settings" class="w-4 h-4 transition-transform group-hover:scale-110"></i>
+                    <span>Admin Dashboard</span>
+                </a>
+            </div>
+            @endauth
         </nav>
 
         <!-- System Health Footer -->
@@ -182,7 +193,7 @@
                 </div>
                 <div class="text-[10px] text-zinc-500 system-health-text">
                     Konektivitas API: 100% aktif<br>
-                    Data Terakhir: Dummy Stub Mode
+                    Data Terakhir: Live API Mode
                 </div>
             </div>
         </div>
@@ -209,13 +220,37 @@
                 
                 <div class="h-8 w-px bg-zinc-800"></div>
 
-                <!-- User Profile -->
-                <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-rose-600 bg-zinc-800 border border-zinc-700 flex items-center justify-center text-xs font-semibold text-white">
-                        OP
+                <!-- User Profile / Auth Status -->
+                @auth
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-indigo-600 border border-blue-400 flex items-center justify-center text-xs font-semibold text-white">
+                                AD
+                            </div>
+                            <span class="hidden sm:inline text-xs font-medium text-zinc-400">Administrator</span>
+                        </div>
+                        <div class="h-6 w-px bg-zinc-800"></div>
+                        <form action="{{ route('logout') }}" method="POST" class="inline">
+                            @csrf
+                            <button type="submit" class="text-xs text-rose-500 hover:text-rose-400 font-bold font-sans cursor-pointer bg-transparent border-0 p-0">
+                                Keluar
+                            </button>
+                        </form>
                     </div>
-                    <span class="hidden sm:inline text-xs font-medium text-zinc-400">Operator</span>
-                </div>
+                @else
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-zinc-600 to-zinc-800 border border-zinc-700 flex items-center justify-center text-xs font-semibold text-white">
+                                GS
+                            </div>
+                            <span class="hidden sm:inline text-xs font-medium text-zinc-400">Guest</span>
+                        </div>
+                        <div class="h-6 w-px bg-zinc-800"></div>
+                        <a href="{{ route('login') }}" class="text-xs text-blue-500 hover:text-blue-400 font-bold font-sans">
+                            Masuk
+                        </a>
+                    </div>
+                @endauth
             </div>
         </header>
 

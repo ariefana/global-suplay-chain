@@ -158,6 +158,11 @@ class UpdateCurrencyData extends Command
             $this->error('Failed to update currency exchange rates: ' . $e->getMessage());
         }
 
+        \App\Models\NotificationPreference::updateOrCreate(
+            ['key' => 'last_sync_currency'],
+            ['value' => \Carbon\Carbon::now()->toDateTimeString()]
+        );
+
         return Command::SUCCESS;
     }
 }

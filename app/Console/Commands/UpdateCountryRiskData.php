@@ -90,6 +90,11 @@ class UpdateCountryRiskData extends Command
             $this->info("Successfully updated economic indicators and risk for {$country->name} ({$code})");
         }
 
+        \App\Models\NotificationPreference::updateOrCreate(
+            ['key' => 'last_sync_country'],
+            ['value' => \Carbon\Carbon::now()->toDateTimeString()]
+        );
+
         $this->info('Country risk and economic indicators updated successfully.');
         return Command::SUCCESS;
     }
