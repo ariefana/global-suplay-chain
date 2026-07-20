@@ -31,6 +31,9 @@ class UpdateCountryRiskData extends Command
             'US' => 35, // USA
             'NL' => 20, // Netherlands
             'SG' => 10, // Singapore
+            'JP' => 25, // Japan
+            'IN' => 50, // India
+            'GB' => 30, // United Kingdom
         ];
 
         foreach ($countries as $country) {

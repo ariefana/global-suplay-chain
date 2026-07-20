@@ -36,18 +36,21 @@ class UpdateCurrencyData extends Command
 
         try {
             // Fetch latest rate from Open Exchange Rates (Free API)
-            $response = Http::get('https://open.er-api.com/v6/latest/USD');
+            $response = Http::get('https://api.frankfurter.app/latest', [
+                'from' => 'USD',
+                'to' => 'IDR,EUR,CNY,SGD,EGP'
+            ]);
 
             if ($response->successful()) {
                 $data = $response->json();
                 $rates = $data['rates'];
-                $usdToIdr = $rates['IDR'];
+                $usdToIdr = $rates['IDR'] ?? 0;
 
                 // Check if we need to backfill 30 days of historical data (e.g. if exchange_rates table has < 15 records)
                 $historicalCount = ExchangeRate::count();
-                if ($historicalCount < 15) {
-                    $this->info('Initializing 30-day historical exchange rates from Frankfurter API...');
-                    $startDate = Carbon::now()->subDays(30)->format('Y-m-d');
+                if ($historicalCount < 8) {
+                    $this->info('Initializing 10-day historical exchange rates from Frankfurter API...');
+                    $startDate = Carbon::now()->subDays(10)->format('Y-m-d');
                     $endDate = Carbon::now()->format('Y-m-d');
                     $historyResponse = Http::get("https://api.frankfurter.app/{$startDate}..{$endDate}", [
                         'from' => 'USD',
@@ -88,9 +91,9 @@ class UpdateCurrencyData extends Command
                 // Map currency rates against IDR
                 $newRates = [
                     'USD' => round($usdToIdr),
-                    'EUR' => round($usdToIdr / ($rates['EUR'] ?? 0.92)),
-                    'CNY' => round($usdToIdr / ($rates['CNY'] ?? 7.28)),
-                    'SGD' => round($usdToIdr / ($rates['SGD'] ?? 1.34)),
+                    'EUR' => round($usdToIdr / ($rates['EUR'] ?? 0.87)),
+                    'CNY' => round($usdToIdr / ($rates['CNY'] ?? 7.25)),
+                    'SGD' => round($usdToIdr / ($rates['SGD'] ?? 1.32)),
                     'EGP' => round($usdToIdr / ($rates['EGP'] ?? 48.0)),
                 ];
 

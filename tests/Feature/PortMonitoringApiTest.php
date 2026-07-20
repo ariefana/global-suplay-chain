@@ -20,9 +20,9 @@ class PortMonitoringApiTest extends TestCase
         // Hit API
         $response = $this->getJson('/api/ports');
 
-        // Assert 200 OK and count of elements is 6
+        // Assert 200 OK and count of elements is 9
         $response->assertStatus(200);
-        $response->assertJsonCount(6);
+        $response->assertJsonCount(9);
 
         // Assert JSON structure
         $response->assertJsonStructure([
@@ -62,7 +62,7 @@ class PortMonitoringApiTest extends TestCase
 
         // Assert 200 OK and count
         $response->assertStatus(200);
-        $response->assertJsonCount(6);
+        $response->assertJsonCount(9);
 
         // Assert JSON structure
         $response->assertJsonStructure([

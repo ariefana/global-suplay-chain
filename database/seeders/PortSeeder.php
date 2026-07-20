@@ -105,6 +105,51 @@ class PortSeeder extends Seeder
                 'lat' => 53.5244,
                 'lng' => 9.9472,
                 'history' => [1.3, 1.4, 1.5, 1.6, 1.5, 1.4, 1.5]
+            ],
+            [
+                'name' => 'Tokyo Port',
+                'code' => 'JPTYO',
+                'country_code' => 'JP',
+                'country_name' => 'Jepang',
+                'status' => 'Aman',
+                'severity' => 'info',
+                'waiting_time' => 1.2,
+                'operating_capacity' => 90,
+                'waiting_ships' => 14,
+                'shipping_lines' => ['NYK', 'MOL', 'K Line', 'ONE'],
+                'lat' => 35.6268,
+                'lng' => 139.7798,
+                'history' => [1.0, 1.1, 1.3, 1.2, 1.1, 1.3, 1.2]
+            ],
+            [
+                'name' => 'Nhava Sheva Port',
+                'code' => 'INNSA',
+                'country_code' => 'IN',
+                'country_name' => 'India',
+                'status' => 'Padat',
+                'severity' => 'warning',
+                'waiting_time' => 2.5,
+                'operating_capacity' => 74,
+                'waiting_ships' => 22,
+                'shipping_lines' => ['Maersk', 'MSC', 'SCI', 'CMA CGM'],
+                'lat' => 18.9489,
+                'lng' => 72.9472,
+                'history' => [2.1, 2.3, 2.4, 2.6, 2.5, 2.3, 2.5]
+            ],
+            [
+                'name' => 'Felixstowe Port',
+                'code' => 'GBFXT',
+                'country_code' => 'GB',
+                'country_name' => 'Britania Raya',
+                'status' => 'Aman',
+                'severity' => 'info',
+                'waiting_time' => 1.9,
+                'operating_capacity' => 84,
+                'waiting_ships' => 16,
+                'shipping_lines' => ['Evergreen', 'MSC', 'OOCL', 'Hapag-Lloyd'],
+                'lat' => 51.9568,
+                'lng' => 1.3061,
+                'history' => [1.7, 1.8, 2.0, 1.9, 1.8, 1.9, 1.9]
             ]
         ];
 
@@ -173,6 +218,36 @@ class PortSeeder extends Seeder
                 'loading_delay' => 16,
                 'customs_delay' => 10,
                 'quarantine_delay' => 5
+            ],
+            [
+                'port_code' => 'JPTYO',
+                'berths' => 70,
+                'max_draft' => 15.0,
+                'area' => '200 ha',
+                'cranes' => 42,
+                'loading_delay' => 14,
+                'customs_delay' => 8,
+                'quarantine_delay' => 4
+            ],
+            [
+                'port_code' => 'INNSA',
+                'berths' => 50,
+                'max_draft' => 14.5,
+                'area' => '150 ha',
+                'cranes' => 32,
+                'loading_delay' => 24,
+                'customs_delay' => 18,
+                'quarantine_delay' => 8
+            ],
+            [
+                'port_code' => 'GBFXT',
+                'berths' => 60,
+                'max_draft' => 15.5,
+                'area' => '190 ha',
+                'cranes' => 35,
+                'loading_delay' => 18,
+                'customs_delay' => 12,
+                'quarantine_delay' => 6
             ]
         ];
 

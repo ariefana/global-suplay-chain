@@ -125,5 +125,62 @@ class WeatherAlertSeeder extends Seeder
                 ['day' => 'Hari 3', 'temp' => 36, 'condition' => 'Cerah'],
             ]
         ]);
+
+        \App\Models\WeatherAlert::create([
+            'location' => 'Pelabuhan Tokyo, Jepang',
+            'lat' => 35.6268,
+            'lng' => 139.7798,
+            'type' => 'Rain',
+            'title' => 'Hujan Musiman',
+            'severity' => 'info',
+            'temp' => 22,
+            'wind_speed' => 12,
+            'humidity' => 80,
+            'status' => 'Operasional Normal',
+            'description' => 'Hujan ringan turun di kawasan Teluk Tokyo. Kegiatan bongkar muat kargo dan logistik kapal berjalan normal tanpa hambatan.',
+            'forecast' => [
+                ['day' => 'Besok', 'temp' => 23, 'condition' => 'Berawan'],
+                ['day' => 'Lusa', 'temp' => 24, 'condition' => 'Cerah'],
+                ['day' => 'Hari 3', 'temp' => 25, 'condition' => 'Cerah']
+            ]
+        ]);
+
+        \App\Models\WeatherAlert::create([
+            'location' => 'Pelabuhan Nhava Sheva, India',
+            'lat' => 18.9489,
+            'lng' => 72.9472,
+            'type' => 'Rain',
+            'title' => 'Hujan Monsun Berat',
+            'severity' => 'warning',
+            'temp' => 29,
+            'wind_speed' => 38,
+            'humidity' => 92,
+            'status' => 'Normal dengan Peringatan',
+            'description' => 'Hujan deras musiman berpotensi memperlambat proses transit truk logistik darat menuju area pelabuhan.',
+            'forecast' => [
+                ['day' => 'Besok', 'temp' => 28, 'condition' => 'Hujan Lebat'],
+                ['day' => 'Lusa', 'temp' => 29, 'condition' => 'Hujan Ringan'],
+                ['day' => 'Hari 3', 'temp' => 30, 'condition' => 'Cerah Berawan']
+            ]
+        ]);
+
+        \App\Models\WeatherAlert::create([
+            'location' => 'Pelabuhan Felixstowe, Britania Raya',
+            'lat' => 51.9568,
+            'lng' => 1.3061,
+            'type' => 'Fog',
+            'title' => 'Kabut Tebal Selat',
+            'severity' => 'warning',
+            'temp' => 14,
+            'wind_speed' => 18,
+            'humidity' => 95,
+            'status' => 'Penundaan Bongkar Muat',
+            'description' => 'Kabut pagi yang tebal membatasi jarak pandang kapal masuk di pelabuhan Felixstowe.',
+            'forecast' => [
+                ['day' => 'Besok', 'temp' => 15, 'condition' => 'Cerah Berawan'],
+                ['day' => 'Lusa', 'temp' => 16, 'condition' => 'Cerah'],
+                ['day' => 'Hari 3', 'temp' => 17, 'condition' => 'Cerah']
+            ]
+        ]);
     }
 }

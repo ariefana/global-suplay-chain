@@ -356,6 +356,9 @@
         if (countryCode === 'EG') return '🇪🇬';
         if (countryCode === 'SG') return '🇸🇬';
         if (countryCode === 'DE') return '🇩🇪';
+        if (countryCode === 'JP') return '🇯🇵';
+        if (countryCode === 'IN') return '🇮🇳';
+        if (countryCode === 'GB') return '🇬🇧';
         return '🏳️';
     }
 

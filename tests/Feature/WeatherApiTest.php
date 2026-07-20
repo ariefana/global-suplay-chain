@@ -45,7 +45,7 @@ class WeatherApiTest extends TestCase
             ]
         ]);
 
-        $this->assertCount(6, $response->json('data'));
+        $this->assertCount(9, $response->json('data'));
     }
 
     /**

@@ -47,8 +47,8 @@ class CountryRiskTest extends TestCase
         // Assert 200 OK
         $response->assertStatus(200);
 
-        // Assert json structure has 6 records
-        $response->assertJsonCount(6);
+        // Assert json structure has 9 records
+        $response->assertJsonCount(9);
 
         // Check if specific values are present
         $response->assertJsonFragment(['code' => 'EG', 'name' => 'Mesir']);

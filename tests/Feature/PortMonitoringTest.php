@@ -4,13 +4,20 @@ namespace Tests\Feature;
 
 use Tests\TestCase;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
 class PortMonitoringTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * Test if the port monitoring dashboard renders successfully.
      */
     public function test_port_monitoring_dashboard_renders_successfully(): void
     {
+        // Seed database
+        $this->seed(\Database\Seeders\PortSeeder::class);
+
         // Hit the route
         $response = $this->get('/port-monitoring');
 
