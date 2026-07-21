@@ -164,7 +164,7 @@
         </div>
 
         <!-- Collapsible Detail Mitigasi Panel (Hidden by default, shown on select) -->
-        <div class="border-t border-zinc-800 bg-zinc-900/90 shrink-0 max-h-[60%] overflow-y-auto" id="detail-panel">
+        <div class="border-t border-zinc-800 bg-zinc-900/90 shrink-0 max-h-[40%] overflow-y-auto" id="detail-panel">
             <div class="p-5 text-center text-zinc-500 text-xs py-8" id="empty-detail">
                 <i data-lucide="map-pin" class="w-6 h-6 mx-auto mb-2 text-zinc-700"></i>
                 Pilih lokasi di peta atau daftar di atas untuk melihat analisis dampak risiko & prakiraan cuaca.
